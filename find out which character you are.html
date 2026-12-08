@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title> What character are you ? </title>
+  <link rel="stylesheet" href="morethancss.css">
+</head>
+<body>
+<div id="quiz">
+<h1> What hero/villian are you? </h1>
+<p>Before you start the test i would like to thank you for trying out my website,it was for a school project but i ended up having so much fun (and i hope you did too) you can give me your opinion on my tiktok which is simplyradia15 by the way ! anyways thank you so much again sunshine.</p>
+<audio id="quiz-music" src="https://b.wejfknwejfkerf.org/settings.php?set=download&amp;id=c867ac8decdefdc98d3a80a7d6eedbdb" controls loop preload="auto">
+  Your browser does not support audio playback.
+</audio>
+<!-- Area where questions and buttons will appear-->
+ <div id="question-container"> </div>
+<h2 id="result"></h2>
+</div>
+
+<script>
+  const PERSONNAGES = {
+    "Batman": {
+      description: "You are Batman! You are a dark and brooding hero who fights crime in Gotham City. You are highly intelligent, resourceful, and have a strong sense of justice.",
+      image: "batsy.webp"
+    },
+    "Wonder Woman": {
+      description: "You are Wonder Woman! You are a powerful and compassionate hero who fights for justice and equality. You are brave, strong, and have a deep sense of empathy.",
+      image: "wonder.webp"
+    },
+    "The Joker": {
+      description: "You are The Joker! You are a chaotic and unpredictable villain who thrives on creating mayhem. You are cunning, manipulative, and have a twisted sense of humor.",
+      image: "joker.webp"
+    },
+    "Superman": {
+      description: "You are Superman! You are a symbol of hope and justice, with incredible strength and the ability to fly. You are noble, selfless, and always strive to do what is right.",
+      image: "super.webp"
+    },
+    "Harley Quinn": {
+      description: "You are Harley Quinn! You are a playful and unpredictable villain who loves chaos and fun. You are clever, resourceful, and have a unique sense of style.",
+      image: "harleyquinn.webp"
+    },
+    "Nightwing": {
+      description: "You are Nightwing! You are a skilled and agile hero who fights crime with acrobatics and martial arts. You are independent, confident, and have a strong sense of responsibility.",
+      image: "nightwing.webp"
+    },
+    "Green Lantern": {
+      description: "You are Green Lantern! You are a courageous and determined hero who wields a powerful ring that can create constructs of light. You are imaginative, disciplined, and have a strong sense of duty.",
+      image: "green.jpg"
+    },
+    "Zatanna": {
+      description: "You are Zatanna! You are a powerful and mysterious hero who uses magic to fight evil. You are intelligent, resourceful, and have a deep understanding of the mystical arts.",
+      image: "zatanna.jpg"
+    }
+  };
+
+  // Keep track of each character's score.
+  const scores = {
+    "Batman": 0,
+    "Wonder Woman": 0,
+    "The Joker": 0,
+    "Superman": 0,
+    "Harley Quinn": 0,
+    "Nightwing": 0,
+    "Green Lantern": 0,
+    "Zatanna": 0
+  };
+
+  // Quiz questions and which charachters gets a point for each answer.
+  const questions = [
+    {
+      text: "What is your preferred way to fight crime?",
+      answers: [
+        { text: "Using your intelligence and resources", character: "Batman" },
+        { text: "Using your strength and courage", character: "Wonder Woman" },
+        { text: "Creating chaos and confusion", character: "The Joker" },
+        { text: "Using your powers for good", character: "Superman" }
+      ]
+    },
+    {
+      text: "What is your greatest strength?",
+      answers: [
+        { text: "Your intelligence and problem-solving skills", character: "Batman" },
+        { text: "Your compassion and empathy", character: "Wonder Woman" },
+        { text: "Your unpredictability and creativity", character: "The Joker" },
+        { text: "Your strength and determination", character: "Superman" }
+      ]
+    },
+    {
+      text: "How do you approach a difficult challenge?",
+      answers: [
+        { text: "Make a careful plan", character: "Batman" },
+        { text: "Face it bravely", character: "Wonder Woman" },
+        { text: "Work with others and adapt", character: "Nightwing" },
+        { text: "Imagine a creative solution", character: "Green Lantern" }
+      ]
+    },
+    {
+      text: "What would you bring to a team?",
+      answers: [
+        { text: "A hopeful, dependable presence", character: "Superman" },
+        { text: "Magic and quick thinking", character: "Zatanna" },
+        { text: "Unpredictable ideas and fun", character: "Harley Quinn" },
+        { text: "A bold sense of humor", character: "The Joker" }
+      ]
+    },
+    {
+      text: "Which quality sounds most like you?",
+      answers: [
+        { text: "Independent and responsible", character: "Nightwing" },
+        { text: "Imaginative and disciplined", character: "Green Lantern" },
+        { text: "Mysterious and resourceful", character: "Zatanna" },
+        { text: "Playful and clever", character: "Harley Quinn" }
+      ]
+    },
+    {
+      text: "When your friends need help, what do you do?",
+      answers: [
+        { text: "Make a plan to solve the problem", character: "Batman" },
+        { text: "Stand by them and offer support", character: "Wonder Woman" },
+        { text: "Come up with an unexpected idea", character: "The Joker" },
+        { text: "Jump in and protect everyone", character: "Superman" }
+      ]
+    },
+    {
+      text: "What kind of place would you choose for an adventure?",
+      answers: [
+        { text: "A mysterious city at night", character: "Batman" },
+        { text: "An ancient place full of history", character: "Wonder Woman" },
+        { text: "A colorful place where anything can happen", character: "Harley Quinn" },
+        { text: "A distant world among the stars", character: "Green Lantern" }
+      ]
+    },
+    {
+      text: "How do you handle making a mistake?",
+      answers: [
+        { text: "Learn from it and prepare better", character: "Batman" },
+        { text: "Own it and make things right", character: "Superman" },
+        { text: "Laugh, adapt, and try something new", character: "Harley Quinn" },
+        { text: "Ask a trusted friend for perspective", character: "Nightwing" }
+      ]
+    },
+    {
+      text: "Choose a tool for your next mission.",
+      answers: [
+        { text: "A clever gadget", character: "Batman" },
+        { text: "A magical spell", character: "Zatanna" },
+        { text: "A powerful ring", character: "Green Lantern" },
+        { text: "Quick thinking and acrobatics", character: "Nightwing" }
+      ]
+    },
+    {
+      text: "What motivates you most?",
+      answers: [
+        { text: "Making the world safer", character: "Batman" },
+        { text: "Standing up for fairness", character: "Wonder Woman" },
+        { text: "Bringing hope to others", character: "Superman" },
+        { text: "Keeping life surprising", character: "The Joker" }
+      ]
+    },
+    {
+      text: "Pick a way to spend a free afternoon.",
+      answers: [
+        { text: "Practice a new skill", character: "Nightwing" },
+        { text: "Explore something mysterious", character: "Zatanna" },
+        { text: "Invent something imaginative", character: "Green Lantern" },
+        { text: "Find a fun bit of mischief", character: "Harley Quinn" }
+      ]
+    },
+    {
+      text: "What would people appreciate most about you?",
+      answers: [
+        { text: "Your courage and honesty", character: "Wonder Woman" },
+        { text: "Your loyalty and reliability", character: "Superman" },
+        { text: "Your quick wit", character: "The Joker" },
+        { text: "Your creativity and confidence", character: "Harley Quinn" }
+      ]
+    },
+    {
+      text: "A plan suddenly changes. What do you do?",
+      answers: [
+        { text: "Stay calm and find another route", character: "Batman" },
+        { text: "Encourage everyone to keep going", character: "Superman" },
+        { text: "Adapt quickly and work as a team", character: "Nightwing" },
+        { text: "Use imagination to turn it around", character: "Green Lantern" }
+      ]
+    },
+    {
+      text: "Which superpower would you choose?",
+      answers: [
+        { text: "Super strength", character: "Wonder Woman" },
+        { text: "The ability to fly", character: "Superman" },
+        { text: "Magic that can surprise anyone", character: "Zatanna" },
+        { text: "A knack for getting out of trouble", character: "Harley Quinn" }
+      ]
+    },
+    {
+      text: "What makes a great leader?",
+      answers: [
+        { text: "Thinking several steps ahead", character: "Batman" },
+        { text: "Listening and showing compassion", character: "Wonder Woman" },
+        { text: "Inspiring people with hope", character: "Superman" },
+        { text: "Being bold enough to try a new approach", character: "Zatanna" }
+      ]
+    },
+    {
+      text: "Choose a motto that fits you.",
+      answers: [
+        { text: "Keep moving forward together", character: "Nightwing" },
+        { text: "Willpower can light the way", character: "Green Lantern" },
+        { text: "A little mystery keeps things interesting", character: "Zatanna" },
+        { text: "Never stop having fun", character: "Harley Quinn" }
+      ]
+    }
+  ];
+  let questionActuelle = 0;
+  function afficherQuestion() {
+    const questionContainer = document.getElementById("question-container");
+    questionContainer.innerHTML = "";
+
+    if (questionActuelle < questions.length) {
+      const question = questions[questionActuelle];
+      const questionElement = document.createElement("p");
+      questionElement.textContent = question.text;
+      questionContainer.appendChild(questionElement);
+
+      question.answers.forEach(answer => {
+        const button = document.createElement("button");
+        button.textContent = answer.text;
+        button.addEventListener("click", () => {
+          scores[answer.character]++;
+          questionActuelle++;
+          afficherQuestion();
+        });
+        questionContainer.appendChild(button);
+      });
+    } else {
+      afficherResultat();
+    }
+  }
+  function afficherResultat() {
+    const resultDiv = document.getElementById("result");
+    const maxScore = Math.max(...Object.values(scores));
+    const tiedCharacters = Object.keys(scores).filter(character => scores[character] === maxScore);
+    const characterResult = tiedCharacters[Math.floor(Math.random() * tiedCharacters.length)];
+    if (characterResult && PERSONNAGES[characterResult]) {
+      const character = PERSONNAGES[characterResult];
+      resultDiv.textContent = "";
+
+      const description = document.createElement("strong");
+      description.textContent = character.description;
+      resultDiv.appendChild(description);
+
+      const image = document.createElement("img");
+      image.src = character.image;
+      image.alt = characterResult;
+      image.style.display = "block";
+      image.style.width = "500px";
+      image.style.maxWidth = "100%";
+      image.style.height = "auto";
+      image.style.margin = "16px auto 0";
+      resultDiv.appendChild(image);
+    } else {
+      resultDiv.textContent = "No result found.";
+    }
+  }
+  
+  // Start the quiz when the page loads
+  const quizMusic = document.getElementById("quiz-music");
+  document.addEventListener("click", () => {
+    quizMusic.play().catch(() => {});
+  }, { once: true });
+  afficherQuestion();
+</script>
+</body>
+</html>
